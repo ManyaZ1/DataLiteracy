@@ -7,10 +7,11 @@
 ├── .gitignore  
 ├── data/
 │   ├── README.md          # where the files come from, the md5, how to download
-│   ├──KuaiRand-Pure/data  # raw data (NOT committed)         
+│   └──KuaiRand-Pure/data  # raw data (NOT committed)         
 ```
 
 
 
-##TODO:
-1. add dataset
+## TODO:
+1. Data wrangling and cleaning
+2. Description of the project
