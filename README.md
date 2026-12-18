@@ -174,8 +174,8 @@ One category is used as the reference category and is omitted from the model.
 ## RQ3: User Characteristics
 
 **Research Question:** How does the relationship between watch ratio and explicit user feedback vary across different user groups?
-- Does this relationship differ between newly registered and long-standing users?
 - Does this relationship differ between highly active and less active users?
+- Does this relationship differ between newly registered and long-standing users?
 
 **Variables:**
 
@@ -203,7 +203,10 @@ One category is used as the reference category and is omitted from the model.
 - If p-value < 0.05, reject $H_0$. The watch-ratio–like relationship differs significantly across user groups; report adjusted pairwise contrasts and predicted probability curves at fixed $W$ bins.
 - Otherwise, fail to reject $H_0$. Insufficient evidence of user-group moderation.
 
-**Relevance & answerability:** Viable — all seven tenure groups and five activity groups pass a stability screen ($\ge 100$ users, $\ge 30$ likes); `UNKNOWN` (6 users) and `8-14` (1 user) are excluded. Important — if slopes differ by group, pooled analyses misstate engagement for specific segments. Note: earlier linear-interaction tests were non-significant, but binned observed rates suggest nonlinearity, so the spline-based joint test is the primary specification.
+**Exclusions:** `UNKNOWN` activity (6 users) and `8-14` tenure (1 user) are excluded as too sparse. All seven tenure groups and five activity groups pass a stability screen of ≥100 users and ≥30 likes.
+
+**What would prove us wrong:** We would treat moderation as unsupported if the joint spline test fails to reject $H_0$ at $\alpha = 0.05$ for both activity and tenure and the group-specific deviations are small with narrow confidence intervals. We would treat the question as not answerable if groups fall below the stability screen or both model specifications fail to converge — in which case we report the failure rather than reinterpreting a non-significant linear interaction as evidence of no effect.
+
 
 ## RQ4: Exposure Mechanisms (optional)
 How does the relationship between watch ratio and explicit user feedback differ between randomly exposed and algorithmically recommended videos? [rand vs standard dataset]
