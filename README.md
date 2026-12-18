@@ -10,6 +10,8 @@
 │   └──KuaiRand-Pure/data  # raw data (NOT committed)         
 ```
 [URL](https://github.com/ManyaZ1/DataLiteracy)
+
+
 **Background**
 Short-video recommender systems rely on observable behavioral signals, such as watch time, likes, comments, shares, and follows, as proxies for user preferences. Among these signals, likes and hate are explicit feedback, while others are latent behavioral signals. However, engagement—defined as behavioral involvement with content—does not necessarily indicate positive preference. Previous studies have investigated associations between multiple feedback signals (Zhao et al., 2023) and shown that high engagement can coexist with explicit negative feedback (De Toni et al., 2025). Building on these findings, our project addresses a complementary question: whether deviations from dominant associations between engagement and explicit feedback represent random variation or systematic behavioral heterogeneity.
 
