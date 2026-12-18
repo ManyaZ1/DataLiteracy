@@ -173,39 +173,40 @@ One category is used as the reference category and is omitted from the model.
 
 ## RQ3: User Characteristics
 
-**Research Question:** How does the relationship between watch ratio and explicit user feedback vary across different user groups?
-- Does this relationship differ between highly active and less active users?
-- Does this relationship differ between newly registered and long-standing users?
+**Research Question:** Does the relationship between watch ratio and explicit user feedback differ across user groups?
+- Does it differ between highly active and less active users?
+- Does it differ between newly registered and long-standing users?
 
 **Variables:**
 
-- $Y_i$: Binary indicator of whether the user liked the video (`is_like`).
-- $W_i$: Watch ratio (`play_time_ms / duration_ms`, capped at 3, modeled with a spline $f(\cdot)$).
-- $G_i$: Categorical user-group indicator — activity degree (`high_active`, `full_active`, `middle_active`, `low_active`, `2_14_day_new`) or registration tenure (`15-30`, `31-60`, `61-90`, `91-180`, `181-365`, `366-730`, `730+`); reference category omitted.
-- $D_i$: Video duration, entered as $\log(\text{duration\_ms})$.
-- $p_i = P(Y_i = 1 \mid W_i, G_i, D_i)$.
+- Yi: Binary indicator of whether the user liked the video (`is_like`).
+- Wi: Watch ratio (`play_time_ms / duration_ms`, capped at 3).
+- Gi: User group — activity degree (high_active, full_active, middle_active, low_active, 2_14_day_new) or registration tenure (15-30, 31-60, 61-90, 91-180, 181-365, 366-730, 730+). One group is the reference and is omitted.
+- Di: Video duration, entered as log(duration_ms).
+- pi = P(Yi = 1 | Wi, Gi, Di): Conditional probability of a like.
 
-**Model:** Clustered logistic regression with spline and group-specific spline deviations
+**Model:** Logistic regression with a watch-ratio-by-group interaction, clustered by user
 
-- $Y_i \mid W_i, G_i, D_i \sim \text{Bernoulli}(p_i)$
-- $\text{logit}(p_i) = \beta_0 + f(W_i) + \gamma_{G_i} + \delta_{G_i} f(W_i) + \beta_d \log(D_i)$
-- Standard errors clustered by `user_id` (fallback: mixed-effects logistic with user random intercept $\alpha_{u(i)} \sim \mathcal{N}(0, \sigma_u^2)$).
+- Yi | Wi, Gi, Di ~ Bernoulli(pi)
+- logit(pi) = b0 + f(Wi) + g(Gi) + d(Gi)*f(Wi) + bd*log(Di)
+- f(Wi) is a smooth spline in watch ratio; d(Gi)*f(Wi) lets the watch-ratio curve differ by group.
+- Standard errors clustered by `user_id` (fallback: mixed-effects logistic with a user random intercept).
 
 **Hypotheses (tested jointly, separately for activity and tenure):**
 
-- $H_0: \delta_G = 0$ for all groups — watch-ratio slopes are equal across user groups (no moderation).
-- $H_1: \delta_G \neq 0$ for at least one group — at least one user group has a different watch-ratio slope.
+- H0: All group interaction terms are zero — the watch-ratio–like relationship is the same across groups.
+- H1: At least one group interaction term is non-zero — at least one group has a different watch-ratio–like relationship.
 
-**Test Statistic:** Multi-df Wald test (or LRT under the mixed model) on the watch-ratio-by-group terms, $\alpha = 0.05$. If $H_0$ rejected, pairwise slope contrasts with Benjamini–Hochberg correction.
+**Test Statistic:** Joint Wald test (or likelihood-ratio test under the mixed model) on the watch-ratio-by-group terms, alpha = 0.05. If H0 is rejected, pairwise group contrasts are reported with Benjamini–Hochberg correction.
 
 **Interpretation:**
 
-- If p-value < 0.05, reject $H_0$. The watch-ratio–like relationship differs significantly across user groups; report adjusted pairwise contrasts and predicted probability curves at fixed $W$ bins.
-- Otherwise, fail to reject $H_0$. Insufficient evidence of user-group moderation.
+- If p-value < 0.05, reject H0. The watch-ratio–like relationship differs significantly across user groups; report adjusted pairwise contrasts and predicted probability curves at fixed watch-ratio bins.
+- Otherwise, fail to reject H0. There is insufficient evidence that the relationship differs by user group.
 
-**Exclusions:** `UNKNOWN` activity (6 users) and `8-14` tenure (1 user) are excluded as too sparse. All seven tenure groups and five activity groups pass a stability screen of ≥100 users and ≥30 likes.
+**Exclusions:** `UNKNOWN` activity (6 users) and `8-14` tenure (1 user) are excluded as too sparse. All seven tenure groups and five activity groups pass a stability screen of at least 100 users and 30 likes.
 
-**What would prove us wrong:** We would treat moderation as unsupported if the joint spline test fails to reject $H_0$ at $\alpha = 0.05$ for both activity and tenure and the group-specific deviations are small with narrow confidence intervals. We would treat the question as not answerable if groups fall below the stability screen or both model specifications fail to converge — in which case we report the failure rather than reinterpreting a non-significant linear interaction as evidence of no effect.
+**What would prove us wrong:** We would treat group differences as unsupported if the joint test fails to reject H0 at alpha = 0.05 for both activity and tenure and the group-specific estimates are small with narrow confidence intervals. We would treat the question as not answerable if groups fall below the stability screen or both model specifications fail to converge — in which case we report the failure rather than treating a non-significant linear interaction as evidence of no effect.
 
 
 ## RQ4: Exposure Mechanisms (optional)
