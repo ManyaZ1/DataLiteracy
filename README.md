@@ -172,12 +172,40 @@ One category is used as the reference category and is omitted from the model.
 
 
 ## RQ3: User Characteristics
-How does the relationship between watch ratio and explicit user feedback vary across different user groups?
+
+**Research Question:** How does the relationship between watch ratio and explicit user feedback vary across different user groups?
 - Does this relationship differ between newly registered and long-standing users?
 - Does this relationship differ between highly active and less active users?
-- Do different user groups exhibit distinct engagement patterns when interacting with certain types of videos?
 
-## RQ4: Exposure Mechanisms
+**Variables:**
+
+- $Y_i$: Binary indicator of whether the user liked the video (`is_like`).
+- $W_i$: Watch ratio (`play_time_ms / duration_ms`, capped at 3, modeled with a spline $f(\cdot)$).
+- $G_i$: Categorical user-group indicator — activity degree (`high_active`, `full_active`, `middle_active`, `low_active`, `2_14_day_new`) or registration tenure (`15-30`, `31-60`, `61-90`, `91-180`, `181-365`, `366-730`, `730+`); reference category omitted.
+- $D_i$: Video duration, entered as $\log(\text{duration\_ms})$.
+- $p_i = P(Y_i = 1 \mid W_i, G_i, D_i)$.
+
+**Model:** Clustered logistic regression with spline and group-specific spline deviations
+
+- $Y_i \mid W_i, G_i, D_i \sim \text{Bernoulli}(p_i)$
+- $\text{logit}(p_i) = \beta_0 + f(W_i) + \gamma_{G_i} + \delta_{G_i} f(W_i) + \beta_d \log(D_i)$
+- Standard errors clustered by `user_id` (fallback: mixed-effects logistic with user random intercept $\alpha_{u(i)} \sim \mathcal{N}(0, \sigma_u^2)$).
+
+**Hypotheses (tested jointly, separately for activity and tenure):**
+
+- $H_0: \delta_G = 0$ for all groups — watch-ratio slopes are equal across user groups (no moderation).
+- $H_1: \delta_G \neq 0$ for at least one group — at least one user group has a different watch-ratio slope.
+
+**Test Statistic:** Multi-df Wald test (or LRT under the mixed model) on the watch-ratio-by-group terms, $\alpha = 0.05$. If $H_0$ rejected, pairwise slope contrasts with Benjamini–Hochberg correction.
+
+**Interpretation:**
+
+- If p-value < 0.05, reject $H_0$. The watch-ratio–like relationship differs significantly across user groups; report adjusted pairwise contrasts and predicted probability curves at fixed $W$ bins.
+- Otherwise, fail to reject $H_0$. Insufficient evidence of user-group moderation.
+
+**Relevance & answerability:** Viable — all seven tenure groups and five activity groups pass a stability screen ($\ge 100$ users, $\ge 30$ likes); `UNKNOWN` (6 users) and `8-14` (1 user) are excluded. Important — if slopes differ by group, pooled analyses misstate engagement for specific segments. Note: earlier linear-interaction tests were non-significant, but binned observed rates suggest nonlinearity, so the spline-based joint test is the primary specification.
+
+## RQ4: Exposure Mechanisms (optional)
 How does the relationship between watch ratio and explicit user feedback differ between randomly exposed and algorithmically recommended videos? [rand vs standard dataset]
 Are high watch ratios associated with different probabilities of negative feedback under the two exposure mechanisms?
 Do these differences vary across user groups and video categories?
