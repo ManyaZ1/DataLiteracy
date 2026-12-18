@@ -213,8 +213,4 @@ How does the relationship between watch ratio and explicit user feedback differ 
 Are high watch ratios associated with different probabilities of negative feedback under the two exposure mechanisms?
 Do these differences vary across user groups and video categories?
 
-## TODO:
-1. Data wrangling and cleaning
-2. Documentation: Keep a record of data preparation, methodological decisions,
-and analysis steps. This will support your report and make the work easier to
-review.
+
