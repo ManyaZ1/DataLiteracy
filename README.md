@@ -25,13 +25,57 @@ How well does watch behaviour reflect what users actually like, and does this de
 
 ## RQ1: Does watch ratio reflect preference?
 
-### Question 1.a
-- H1a: P(like) increases with watch ratio. 
-- H1b: P(hate) decreases with watch ratio. （less dislike data more like data）
+### Question 1.a — Watch Ratio and Positive Feedback
 
-**Proposed methodolgy**: Use linear regression to see if w1 > 0
+**Research Question:** Is a higher watch ratio associated with a higher probability of receiving a like?
 
- P(like) = w_0 + w_1 *  watch_ratio
+**Variables:**
+
+- Yᵢ: Binary indicator of whether the user liked the video (`is_like`).
+- Wᵢ: Watch ratio (`play_time_ms / duration_ms`).
+- pᵢ = P(Yᵢ = 1 | Wᵢ = wᵢ): Conditional probability of receiving a like.
+
+**Model:** Binary logistic regression
+
+- Yᵢ | Wᵢ = wᵢ ~ Bernoulli(pᵢ)
+- log(pᵢ / (1 − pᵢ)) = β₀ + β₁wᵢ
+
+**Hypotheses:**
+
+- H₀: β₁ ≤ 0 — No positive association. H₁: β₁ > 0 — Positive association.
+
+**Test Statistic:** One-sided Wald test (α = 0.05). Z = β̂₁ / SE(β̂₁)
+
+**Interpretation:**
+
+- If p-value < 0.05, reject H₀. Higher watch ratios are significantly positively associated with the probability of liking a video.
+- Otherwise, fail to reject H₀. There is insufficient evidence to support a positive association.
+
+
+### Question 1.b — Watch Ratio and Negative Feedback
+
+**Research Question:** Is a higher watch ratio associated with a lower probability of receiving negative feedback?
+
+**Variables:**
+
+- Yᵢ: Binary indicator of whether the user provided negative feedback (`is_hate`).
+- Wᵢ: Watch ratio (`play_time_ms / duration_ms`).
+- pᵢ = P(Yᵢ = 1 | Wᵢ = wᵢ): Conditional probability of receiving negative feedback.
+
+**Model:** Binary logistic regression
+
+- Yᵢ | Wᵢ = wᵢ ~ Bernoulli(pᵢ)  log(pᵢ / (1 − pᵢ)) = β₀ + β₁wᵢ
+
+**Hypotheses:**
+
+- H₀: β₁ ≥ 0 — No negative association. H₁: β₁ < 0 — Negative association.
+
+**Test Statistic:** One-sided Wald test (α = 0.05). Z = β̂₁ / SE(β̂₁)
+
+**Interpretation:**
+
+- If p-value < 0.05, reject H₀. Higher watch ratios are significantly negatively associated with the probability of receiving negative feedback.
+- Otherwise, fail to reject H₀. There is insufficient evidence to support a negative association.
 
 
 ### subquestions
