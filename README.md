@@ -11,6 +11,7 @@
 ```
 [URL](https://github.com/ManyaZ1/DataLiteracy)
 
+We use the randomised dataset `log_random_4_22_to_5_08_pure.csv` from [KuaiRand-Pure](https://zenodo.org/records/10439422)
 
 **Background**
 Short-video recommender systems rely on observable behavioral signals, such as watch time, likes, comments, shares, and follows, as proxies for user preferences. Among these signals, likes and hate are explicit feedback, while others are latent behavioral signals. However, engagement—defined as behavioral involvement with content—does not necessarily indicate positive preference. Previous studies have investigated associations between multiple feedback signals (Zhao et al., 2023) and shown that high engagement can coexist with explicit negative feedback (De Toni et al., 2025). Building on these findings, our project addresses a complementary question: whether deviations from dominant associations between engagement and explicit feedback represent random variation or systematic behavioral heterogeneity.
@@ -23,7 +24,7 @@ We use KuaiRand-Pure (Gao et al., 2022; https://zenodo.org/records/10439422), th
 ## General question
 To what extent does watch ratio reflect users’ explicit preferences in short-video recommendation, and under what conditions do engagement and explicit feedback diverge?
 ## Definitions
-- **Watch ratio** = play_time_ms / duration_ms
+- **Watch ratio** = play_time_ms / duration_ms, capped at 3; duration = 0 rows excluded.
 - **Exclusions**: duration = 0 (ratio undefined; likely images/GIFs, reported separately);
   anonymised company feature (not interpretable). not reasonable outliers.
 
@@ -208,7 +209,7 @@ One category is used as the reference category and is omitted from the model.
 
 **Exclusions:** `UNKNOWN` activity (6 users) and `8-14` tenure (1 user) are excluded as too sparse. All seven tenure groups and five activity groups pass a stability screen of at least 100 users and 30 likes.
 
-**What would prove us wrong:** We would treat group differences as unsupported if the joint test fails to reject H0 at alpha = 0.05 for both activity and tenure and the group-specific estimates are small with narrow confidence intervals. We would treat the question as not answerable if groups fall below the stability screen or both model specifications fail to converge — in which case we report the failure rather than treating a non-significant linear interaction as evidence of no effect.
+**What would prove us wrong:** If the joint test does not reject H0 (α = 0.05) for either activity or tenure, we conclude there is no evidence that the relationship differs across groups. If a group falls below the stability screen, we report this instead of drawing a conclusion for that group.
 
 
 ## RQ4: Exposure Mechanisms (optional)
