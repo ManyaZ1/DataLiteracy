@@ -40,3 +40,12 @@ print("---------------------------------------------------")
 print(video_features_statistics)
 
 a = 1
+
+# how many times is_hate appears in the random data
+is_hate_count = df_rand['is_hate'].value_counts()
+print("===================================================")
+print("The count of 'is_hate' in the random data")
+print("---------------------------------------------------")
+print(is_hate_count)    
+
+# how many data per user
