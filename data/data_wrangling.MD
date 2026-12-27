@@ -6,7 +6,37 @@
 - [✓] OK
 - [~] problem to take into account
 - [x] unusable data
+
+**Tldr version**
+--
+`user_features_pure.csv`:
+- user_active_degree has unexpected categories (single_low_active, 30day_retention,
+day_new, unkown):
+ UNKNOWN excluded (too sparse),  single_low_active merged into low_active, 30day_retention + day_new → merge into 2_14_day_new as a generic new_user category?
+**Actual statistics:**
+```
+full_active          17959
+high_active           6158
+middle_active         2133
+2_14_day_new           635
+low_active             300
+single_low_active       68
+30day_retention         15
+day_new                 11
+UNKNOWN                  6
+```
+
+- register_days_range "8-14" count = 1 (too sparse, exclude per README)
+
+`video_features_basic_pure.csv`:
+- video_duration [~] 239 nulls; min 5000 max 1177720 ms 
+- in `log_random_4_22_to_5_08_pure.csv` duration_ms == 0: 6232 
+- music_type [~] 203 nulls, 5 unique values {9, 4, 8, 7, 11}
+- tag [~] 96 missing — handle as missing/unknown, 110 unique
+- video_type: UNKNOWN (1) — review/exclude.
 ---
+Breakdown per file:
+--
 ## user_features_pure.csv
 - user_id [✓] No duplicate user id (27285 rows, 0 nulls)
 - user_active_degree [~] *unexpected categories: single_low_active(68), 30day_retention(15), day_new(11), UNKNOWN(6) beyond README's 5 groups*
@@ -32,6 +62,7 @@ Unexpected categories beyond the README's 5 groups
 - 30day_retention (15), 
 - day_new (11), 
 - UNKNOWN (6)
+```
 user_active_degree:
  user_active_degree
 full_active          17959
@@ -44,7 +75,7 @@ single_low_active       68
 day_new                 11
 UNKNOWN                  6
 Name: count, dtype: int64
-
+```
 | Category | Meaning (Inferred) | User Count | Percentage |
 |----------|---------------------|------------|------------|
 | `single_low_active` | Single low-activity user (possibly a user who was only briefly active once) | 68 | 0.2% |
@@ -62,6 +93,7 @@ These categories are also mentioned by a 3rd party app [dataset](https://network
 - 8-14 tenure: 1 user — excluded (too sparse, per README).
 - 730+ dominates (20063 users) — long-standing users.
 register_days ranges include 730+ and 8-14/15-30/etc. — README says to exclude 8-14 tenure (1 user) and UNKNOWN activity (6 users).
+```
 register_days_range:
  register_days_range
 730+       20063
@@ -73,6 +105,7 @@ register_days_range:
 15-30        145
 8-14           1
 Name: count, dtype: int64
+```
 ---
 
 
